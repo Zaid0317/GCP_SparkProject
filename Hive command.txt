@@ -1,0 +1,72 @@
+to check version:
+> hive --version
+
+to go into hive: 
+> Hive
+
+(now inside the hive terminal) 
+
+> show databases;
+>create database ecommerce_new;
+(make sure to end the command with semicolon)
+
+> vi /etc/hive/conf/hive-site.xml (for hive properties, we got username and passwoord from here)
+
+
+Another way to connect with hive is : 
+> beeline
+> !connect jdbc:hive2://localhost:10000/default ---> (to connect to hive server) 
+
+
+(inside beeline)
+
+(isme bhi same hive ke jaise sql use kr skte h)
+> show databases;
+> use database <db_name>
+> show tables 
+> set hive.execution.engine; #output ayega tez
+> set hive.execution.engine = spark; # output spark ----> screenshot 60 for reference
+
+ctrl + L (to clear the terminal)   
+
+screenshot 62 for reference
+> create table customers(
+customer_id INT,
+name STRING,
+city STRING,
+state STRING,
+country STRING,
+registration_date STRING,
+is_active BOOLEAN
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED By ','
+STORED AS TEXTFILE;
+
+> set hive.metastore.warehouse.dir;
+
+> load data inpath '/data/customer_hive.csv' into table customers;
+
+
+<--------------- Accessing Metadata-------------------->
+i will type 
+> mysql -u hive -p       #u=user, p=password
+
+then i need a password from which i can access and pass is in hive(from config file )
+> vi /etc/hive/conf/hive-site.xml
+ Pw1+AnQuB6M+      ---> password
+
+----another way to access
+> sudo systemctl stop mysql
+> sudo mysqld_safe --skip--grant-tables &
+> sudo systemctl start mysql
+> mysql -u root
+
+(press enter if it ask for password)
+
+<----now we r inside sql---->
+
+> show databases    --> there will be metastore 
+> show tables --> many table inside metastore but our table of interest is= TBLS
+
+> select * from TBLS;

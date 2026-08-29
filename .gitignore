@@ -1,0 +1,67 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+ENV/
+env/
+pythonenv*
+
+# Jupyter / Notebook runtime files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+*.nbconvert.ipynb
+.jupyter/
+
+# Spark / Hadoop / Hive artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+spark-logs/
+*.log
+
+# Local data and generated output
+/data/
+data/
+datasets/
+out/
+outcomes/
+output/
+results/
+tmp/
+temp/
+checkpoint/
+checkpoints/
+
+# Parquet / large data files often generated during notebook runs
+*.parquet
+*.orc
+*.avro
+*.snappy
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python package metadata
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Pip / environment snapshots
+pip-wheel-metadata/
+*.egg-info/
+.eggs/
+
+# Optional: ignore common notebook export artifacts
+*.html
+*.pdf
